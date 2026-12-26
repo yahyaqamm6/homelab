@@ -1,0 +1,5 @@
+# never commit secrets
+*.pass
+*.env
+!*.env.example
+__pycache__/

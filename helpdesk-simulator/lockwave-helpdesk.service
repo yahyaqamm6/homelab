@@ -1,0 +1,14 @@
+[Unit]
+Description=Lockwave Help Desk ticket simulator
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+# Secrets and addresses come from an environment file that is NOT in git
+EnvironmentFile=-/etc/lockwave/helpdesk.env
+ExecStart=/usr/bin/python3 -u /opt/lockwave/ticketd.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target
